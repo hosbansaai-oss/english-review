@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الإنجليزي Book 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE children: one calm, friendly page for a 7-year-old; tap a card, hear English then Arabic
+   IDEA the pupil's book page: thick outlines, speech bubbles, big pictures, one long page
+   PICTURE Omar and Salma at the top, then big picture cards
+   COLOUR white ground, sky blue band, sunflower yellow, green for correct, coral for try again
+   TYPE Baloo Bhaijaan 2 for Arabic and English
+   LAYOUT one column, groups follow each other, a short quiz at the end */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13202b);--ink:light-dark(#1b2330,#eef2f6);--soft:light-dark(#5a6576,#a9b6c3);--card:light-dark(#ffffff,#1b2b39);--tint:light-dark(#eef8ff,#1a3346);--sky:light-dark(#2aa5f5,#1f7fc0);--sun:#ffc62e;--sunbg:light-dark(#fff4cc,#3a3313);--leaf:#1fb36b;--leafbg:light-dark(#dcf7e8,#163d2a);--coral:#ff5f4a;--line:light-dark(#1b2330,#9fb0c0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Baloo Bhaijaan 2",Tahoma,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--sky);color:#fff;padding-top:18px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 4px;text-align:center}
+.sub{margin:0 0 6px;text-align:center;font-size:18px}
+.kids{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding-top:6px}
+.kid{width:clamp(80px,15vw,130px);height:auto;display:block}
+.hb{background:#fff;color:#1b2330;border:3px solid #1b2330;border-radius:22px;padding:8px 14px;margin-bottom:28px;font-size:16px;text-align:start}
+.hb .en{display:block;font-size:19px}
+.ground{height:14px;background:var(--sun);border-top:3px solid #1b2330}
+.how{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--sunbg);border:3px solid var(--line);border-radius:20px;padding:10px 16px;margin:18px 0 6px;font-size:18px;text-align:center}
+.stars{font-weight:800;white-space:nowrap}
+h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:clamp(24px,4vw,30px);line-height:1.2;margin:34px 0 12px}
+h2 .en{font-size:.75em;color:var(--soft)}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--sun);border:3px solid var(--line);display:grid;place-items:center;font-size:20px;color:#1b2330;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.c{display:grid;justify-items:center;padding:10px 6px;border:3px solid var(--line);border-radius:20px;background:var(--card);min-height:44px}
+.c:hover,.s:hover{background:var(--sunbg)}
+.c.on,.s.on{background:var(--sun);color:#1b2330}
+.c .p{font-size:46px;line-height:1.2}
+.c b{font-size:22px;direction:ltr}
+.c small{font-size:17px;color:var(--soft)}
+.c.on small{color:#1b2330}
+.list{display:grid;gap:10px}
+.s{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 14px;border:3px solid var(--line);border-radius:20px;background:var(--card);text-align:start}
+.s .p{grid-row:span 2;font-size:40px;line-height:1}
+.s .en{font-size:21px;text-align:left}
+.s small{font-size:17px;color:var(--soft)}
+.s.on small{color:#1b2330}
+.av{width:52px;height:52px;grid-row:span 2}
+u{text-decoration:none;color:var(--coral)}
+.quiz{border:3px solid var(--line);border-radius:24px;background:var(--tint);padding:18px;text-align:center}
+.qp{font-size:60px;line-height:1.2}
+.qt{font-size:24px;direction:ltr;font-weight:800}
+.qa{font-size:17px;color:var(--soft);margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:ltr}
+.o{min-height:54px;min-width:110px;padding:6px 18px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-size:21px;font-weight:800}
+.o.ok{background:var(--leafbg);border-color:var(--leaf)}
+.o.no{background:#ffe1dc;border-color:var(--coral);color:#1b2330;animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.o.no{animation:none}}
+.bar{height:14px;border:2.5px solid var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px;background:var(--card)}
+.bar i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.go{margin-top:14px;min-height:50px;padding:6px 22px;border:3px solid #1b2330;border-radius:16px;background:var(--sun);color:#1b2330;font-weight:800}
+footer{font-size:14px;color:var(--soft);text-align:center;padding:24px 16px 40px}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:600px){
+body{font-size:17px}
+header{padding-top:12px}
+.sub{font-size:15px}
+.kids{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+.kids .hb:nth-of-type(2){display:none}
+.kid{width:72px}
+.hb{margin-bottom:10px;font-size:14px;padding:6px 10px}
+.hb .en{font-size:17px}
+.how{font-size:16px;margin-top:12px}
+h2{font-size:22px;margin:26px 0 10px}
+.dot{width:34px;height:34px;font-size:17px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.c .p{font-size:40px}
+.c b{font-size:20px}
+.c small{font-size:15px}
+.s{padding:10px;gap:2px 10px}
+.s .p{font-size:32px}
+.s .en{font-size:18px}
+.s small{font-size:15px}
+.av{width:44px;height:44px}
+.quiz{padding:14px 10px}
+.qp{font-size:50px}
+.qt{font-size:20px}
+.o{min-width:0;flex:1 1 100%;font-size:20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="girl" viewBox="0 0 100 100">
+<path d="M50 6C24 6 12 26 12 50c0 20 6 38 10 46h56c4-8 10-26 10-46C88 26 76 6 50 6z" fill="#ff8fab" stroke="#1b2330" stroke-width="3"/>
+<ellipse cx="50" cy="52" rx="26" ry="29" fill="#9a6440" stroke="#1b2330" stroke-width="3"/>
+<path d="M24 44c4-18 16-26 26-26s22 8 26 26c-8-8-18-11-26-11s-18 3-26 11z" fill="#ff6f91" stroke="#1b2330" stroke-width="2.5"/>
+<circle cx="40" cy="52" r="4" fill="#1b2330"/><circle cx="60" cy="52" r="4" fill="#1b2330"/>
+<circle cx="41.5" cy="50.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.3" fill="#fff"/>
+<path d="M40 66q10 9 20 0" fill="none" stroke="#1b2330" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+<symbol id="boy" viewBox="0 0 100 100">
+<path d="M22 96c2-12 12-18 28-18s26 6 28 18z" fill="#fff" stroke="#1b2330" stroke-width="3"/>
+<ellipse cx="50" cy="52" rx="27" ry="30" fill="#7a4a2c" stroke="#1b2330" stroke-width="3"/>
+<g fill="#1b2330"><circle cx="30" cy="30" r="9"/><circle cx="42" cy="22" r="10"/><circle cx="56" cy="21" r="10"/><circle cx="69" cy="28" r="9"/><circle cx="76" cy="40" r="6"/><circle cx="24" cy="40" r="6"/></g>
+<circle cx="40" cy="52" r="4" fill="#1b2330"/><circle cx="60" cy="52" r="4" fill="#1b2330"/>
+<circle cx="41.5" cy="50.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.3" fill="#fff"/>
+<path d="M38 66q12 11 24 0" fill="#fff" stroke="#1b2330" stroke-width="3" stroke-linejoin="round"/>
+</symbol>
+</defs></svg>
+
+<header>
+<div class="wrap">
+<h1>هيّا نتعلّم الإنجليزي!</h1>
+<p class="sub">Pupil's Book 2 · Unit 1 + Unit 2</p>
+<div class="kids">
+<svg class="kid" viewBox="0 0 100 100" role="img" aria-label="عمر"><use href="#boy"/></svg>
+<div class="hb"><span class="en">Hello! I'm Omar.</span>مرحباً! أنا عمر.</div>
+<div class="hb"><span class="en">Hi! I'm Salma.</span>أهلاً! أنا سلمى.</div>
+<svg class="kid" viewBox="0 0 100 100" role="img" aria-label="سلمى"><use href="#girl"/></svg>
+</div>
+</div>
+<div class="ground"></div>
+</header>
+
+<main class="wrap" id="main"></main>
+<footer>تسمعين الكلمة بالإنجليزي أولاً ثم بالعربي. الصفحة تختار صوتاً أفريقياً (نيجيريا، كينيا، جنوب أفريقيا…) إن وُجد في جهازك، وإلا تستعمل الصوت المتاح.</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- الكلمات والجمل ---------- */
+const G=[
+ {t:'أنا وبيتي',e:'Me and my home',type:'s',who:1,items:[
+  ['b','My name is Omar.','اسمي عمر.'],
+  ['g',"I'm from Sudan.",'أنا من السودان.'],
+  ['b','I live in a house.','أنا أسكن في بيت.'],
+  ['g','I live in a flat.','أنا أسكن في شقّة.'],
+  ['b','I live near the mosque.','أنا أسكن قريباً من المسجد.'],
+  ['g','I live next to the park.','أنا أسكن بجانب الحديقة.']]},
+ {t:'الأماكن',e:'Places',type:'c',items:[
+  ['🌳','park','حديقة'],['📚','library','مكتبة'],['🏥','hospital','مستشفى'],['🏪','shop','دكّان'],
+  ['🧺','market','سوق'],['🏫','school','مدرسة'],['🕌','mosque','مسجد'],['🏠','house','بيت'],['🏢','flat','شقّة'],['🛣️','road','شارع']]},
+ {t:'أين المكان؟',e:'Where is it?',type:'s',who:1,items:[
+  ['g',"Where's the library?",'أين المكتبة؟'],
+  ['b',"It's next to the market.",'إنها بجانب السوق.'],
+  ['b',"It's in Nile Road.",'إنها في شارع النيل.']]},
+ {t:'الحيوانات وبيوتها',e:'Animal homes',type:'s',items:[
+  ['🐱🏢',"I'm a cat. I live in a flat.",'أنا قطّة. أسكن في شقّة.'],
+  ['🐭🏠',"I'm a mouse. I live in a house.",'أنا فأر. أسكن في بيت.'],
+  ['🐦🌳',"I'm a bird. I live in a tree.",'أنا طائر. أسكن في شجرة.'],
+  ['🐟🌊',"I'm a fish. I live in the sea.",'أنا سمكة. أسكن في البحر.'],
+  ['🐌🐚',"I'm a snail. I live in my shell.",'أنا حلزون. أسكن في صَدَفتي.'],
+  ['🐸🕳️',"I'm a frog. I live in a well.",'أنا ضفدع. أسكن في بئر.'],
+  ['🐄🌾','I live in a field.','أسكن في حقل.'],
+  ['🐊🏞️','I live in a river.','أسكن في نهر.'],
+  ['🐦🪺','I live in a nest.','أسكن في عُش.'],
+  ['👦🏾🏠','My house is my home. My home is best.','بيتي هو منزلي. منزلي هو الأفضل.']]},
+ {t:'قصة الشجرة',e:'The story',type:'s',items:[
+  ['🐒🐭🐰🌳','A monkey, a mouse and a rabbit live in a tree.','قرد وفأر وأرنب يعيشون في شجرة.'],
+  ['🚜','Cut the tree!','اقطعوا الشجرة!'],
+  ['✋','Stop!','توقّفوا!'],
+  ['🥶😋',"I'm cold. I'm hungry.",'أنا بردان. أنا جائع.'],
+  ['🏡','The animals need a new home.','الحيوانات تحتاج بيتاً جديداً.'],
+  ['⏳','Wait! Look at the seeds!','انتظروا! انظروا إلى البذور!'],
+  ['🌱','Plant the seeds and grow new trees.','ازرعوا البذور وأنبتوا أشجاراً جديدة.']]},
+ {t:'العائلة',e:'My family',type:'c',items:[
+  ['👨🏾','father','أب'],['👩🏾','mother','أم'],['👦🏾','brother','أخ'],['👧🏾','sister','أخت'],
+  ['👴🏾','grandfather','جَدّ'],['👵🏾','grandmother','جَدّة'],['🧑🏾','big brother','أخ كبير'],['👶🏾','little brother','أخ صغير']]},
+ {t:'أسئلة العائلة',e:'Family questions',type:'s',who:1,items:[
+  ['g','Have you got any brothers?','هل عندك إخوة؟'],
+  ['b',"I've got two brothers.",'عندي أخَوان.'],
+  ['g','How many sisters have you got?','كم أختاً عندك؟'],
+  ['b',"I've got one sister.",'عندي أخت واحدة.'],
+  ['g',"Where is Eman's father?",'أين أبو إيمان؟'],
+  ['b',"He's in the living room.",'هو في غرفة الجلوس.'],
+  ['g',"She's in the kitchen.",'هي في المطبخ.']]},
+ {t:'في، على، تحت، بجانب',e:'in · on · under · next to',type:'c',items:[
+  ['📦🐱','in','في'],['🐱🪑','on','على'],['🪑⬇️🐱','under','تحت'],['🐱↔️🪑','next to','بجانب']]},
+ {t:'يومي',e:'My day',type:'s',items:[
+  ['⏰',"I wake up at 6 o'clock.",'أستيقظ الساعة السادسة.'],
+  ['🏫',"I go to school at 7 o'clock.",'أذهب إلى المدرسة الساعة السابعة.'],
+  ['🥪',"I eat breakfast at 10 o'clock.",'آكل الفطور الساعة العاشرة.'],
+  ['🚶🏾','After school, I walk home.','بعد المدرسة أمشي إلى البيت.'],
+  ['🌙',"I go to bed at 9 o'clock.",'أنام الساعة التاسعة.'],
+  ['🐥','Not now, chick! We sleep now.','ليس الآن يا كتكوت! نحن ننام الآن.']]},
+ {t:'الأصوات',e:'Sounds: sh · ch · ar · er',type:'c',items:[
+  ['🏪','shop','دكّان','sh'],['🐚','shell','صَدَفة','sh'],['🐟','fish','سمكة','sh'],
+  ['🪑','chair','كرسي','ch'],['🧒🏾','children','أطفال','ch'],['🍳','kitchen','مطبخ','ch'],['🧑🏾‍🏫','teacher','معلّم','ch'],
+  ['🚗','car','سيارة','ar'],['⭐','star','نجمة','ar'],['💪🏾','arm','ذراع','ar'],
+  ['👩🏾','mother','أم','er'],['👦🏾','brother','أخ','er'],['⬇️','under','تحت','er']]}
+];
+
+/* ---------- النطق: إنجليزي ثم عربي ---------- */
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+if('speechSynthesis' in window){loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}}
+/* لهجة أفريقية: نفضّل أصوات نيجيريا، كينيا، تنزانيا، غانا، جنوب أفريقيا… ثم أي صوت إنجليزي */
+const AF_EN=['en-NG','en-KE','en-TZ','en-GH','en-UG','en-ZA','en-ZW'];
+const AF_AR=['ar-SD','ar-EG','ar-LY','ar-TN','ar-DZ','ar-MA','ar-SA'];
+const norm=l=>(l||'').replace('_','-').toLowerCase();
+function pick(list,base){
+  for(const l of list){const v=voices.find(v=>norm(v.lang)===l.toLowerCase());if(v)return v}
+  const af=voices.find(v=>norm(v.lang).startsWith(base)&&/niger|kenya|tanzan|ghana|south africa|sudan|egypt|africa/i.test(v.name));
+  return af||voices.find(v=>norm(v.lang).startsWith(base));
+}
+function utter(t,lang){
+  const u=new SpeechSynthesisUtterance(t);
+  const v=lang==='en'?pick(AF_EN,'en'):pick(AF_AR,'ar');
+  if(v){u.voice=v;u.lang=v.lang}else u.lang=lang==='en'?'en-NG':'ar-SD';
+  u.rate=lang==='en'?.75:.9;
+  return u;
+}
+let onEl=null;
+function speak(en,ar,el){
+  try{
+    speechSynthesis.cancel();
+    if(onEl)onEl.classList.remove('on');
+    onEl=el||null;if(onEl)onEl.classList.add('on');
+    speechSynthesis.speak(utter(en,'en'));
+    if(ar){const u=utter(ar,'ar');u.onend=u.onerror=()=>{if(el)el.classList.remove('on')};speechSynthesis.speak(u)}
+  }catch(e){if(el)setTimeout(()=>el.classList.remove('on'),900)}
+}
+
+/* ---------- رسم الصفحة ---------- */
+const hl=(w,s)=>s?w.replace(s,`<u>${s}</u>`):w;
+let html=`<div class="how">اضغطي على أي صورة أو جملة لتسمعيها بالإنجليزي ثم بالعربي 🔊 <span class="stars">⭐ <b id="st">0</b></span></div>`;
+G.forEach((g,gi)=>{
+  html+=`<h2><span class="dot">${gi+1}</span>${g.t} <span class="en">${g.e}</span></h2>`;
+  if(g.type==='c'){
+    html+=`<div class="grid">${g.items.map(i=>`<button class="c" data-en="${esc(i[1])}" data-ar="${esc(i[2])}"><span class="p">${i[0]}</span><b>${hl(i[1],i[3])}</b><small>${i[2]}</small></button>`).join('')}</div>`;
+  }else{
+    html+=`<div class="list">${g.items.map(i=>{
+      const pic=g.who?`<svg class="av" viewBox="0 0 100 100"><use href="#${i[0]==='g'?'girl':'boy'}"/></svg>`:`<span class="p">${i[0]}</span>`;
+      return `<button class="s" data-en="${esc(i[1])}" data-ar="${esc(i[2])}">${pic}<span class="en" lang="en">${i[1]}</span><small>${i[2]}</small></button>`;
+    }).join('')}</div>`;
+  }
+});
+html+=`<h2><span class="dot">⭐</span>اختبري نفسك <span class="en">Quiz</span></h2><div class="quiz" id="quiz"></div>`;
+$('#main').innerHTML=html;
+
+/* ---------- الاختبار: سؤال واحد كل مرة ---------- */
+const Q=[
+ ['🐟',"I'm a fish. I live in the ___.",'أنا سمكة. أسكن في ___',['sea','tree','flat']],
+ ['🐸',"I'm a frog. I live in a ___.",'أنا ضفدع. أسكن في ___',['well','nest','shell']],
+ ['🐌',"I'm a snail. I live in my ___.",'أنا حلزون. أسكن في ___',['shell','river','field']],
+ ['🏥','What is it?','ما هذا؟',['hospital','library','mosque']],
+ ['📚','What is it?','ما هذا؟',['library','market','park']],
+ ['🏫','What is it?','ما هذا؟',['school','shop','house']],
+ ['📚🧺',"Where's the library? It's ___ to the market.",'أين المكتبة؟ إنها ___ السوق',['next','in','on']],
+ ['👧🏾👧🏾','How many sisters have you got?','كم أختاً عندك؟',["I've got 2 sisters.","I've got 3 sisters.","I've got 2 brothers."]],
+ ['👩🏾🍳',"Where is Eman's mother? ___ in the kitchen.",'أين أم إيمان؟ ___ في المطبخ',["She's","He's","I'm"]],
+ ['👨🏾🛋️',"Where is Eman's father? ___ in the living room.",'أين أبو إيمان؟ ___ في غرفة الجلوس',["He's","She's","I'm"]],
+ ['🪑⬇️🐱',"The cat is ___ the chair.",'القطّة ___ الكرسي',['under','on','in']],
+ ['⏰',"I ___ up at 6 o'clock.",'أنا ___ الساعة السادسة',['wake','go','eat']],
+ ['🌙',"I go to ___ at 9 o'clock.",'أذهب إلى ___ الساعة التاسعة',['bed','school','breakfast']],
+ ['🌱','Plant the ___ and grow new trees.','ازرعوا ___ وأنبتوا أشجاراً جديدة',['seeds','cars','shops']],
+ ['👦🏾','My name ___ Omar.','اسمي عمر',['is','am','are']],
+ ['🏪','Which word has sh?','أي كلمة فيها sh؟',['shop','chair','car']],
+ ['⭐','Which word has ar?','أي كلمة فيها ar؟',['star','mother','fish']]
+];
+let order=[],qi=0,right=0,miss=false,stars=0;
+function startQuiz(){order=shuffle(Q);qi=0;right=0;showQ()}
+function showQ(){
+  const box=$('#quiz');
+  if(qi>=order.length){
+    const n=Math.round(right/order.length*5);
+    box.innerHTML=`<div class="qp">${'⭐'.repeat(n)}${'☆'.repeat(5-n)}</div><div class="qt">${right===order.length?'Excellent!':'Good job!'}</div><div class="qa" style="font-size:20px">أجبتِ صحيحاً من أول مرة: ${right} من ${order.length}</div><button class="go" data-re="1">العبي مرة أخرى 🔄</button>`;
+    speak(right===order.length?'Excellent!':'Good job!',right===order.length?'ممتاز!':'أحسنتِ!');
+    return;
+  }
+  const q=order[qi];miss=false;
+  box.innerHTML=`<div class="bar"><i style="width:${qi/order.length*100}%"></i></div><div class="qa">سؤال ${qi+1} من ${order.length}</div><div class="qp">${q[0]}</div><div class="qt" lang="en">${esc(q[1])}</div><div class="qa">${q[2]}</div><div class="opts">${shuffle(q[3].map((o,k)=>k)).map(k=>`<button class="o" data-k="${k}">${esc(q[3][k])}</button>`).join('')}</div>`;
+}
+
+/* ---------- الضغط ---------- */
+document.addEventListener('click',e=>{
+  const w=e.target.closest('[data-en]');
+  if(w){speak(w.dataset.en,w.dataset.ar,w);return}
+  const o=e.target.closest('.o');
+  if(o){
+    if(o.parentNode.dataset.done)return;
+    const q=order[qi];
+    if(o.dataset.k==='0'){
+      o.classList.add('ok');o.parentNode.dataset.done=1;
+      if(!miss)right++;
+      stars++;$('#st').textContent=stars;
+      speak(q[1].replace('___',q[3][0]),'أحسنتِ!');
+      setTimeout(()=>{qi++;showQ()},2200);
+    }else{
+      miss=true;o.classList.remove('no');void o.offsetWidth;o.classList.add('no');
+      speak('Try again','حاولي مرة أخرى');
+    }
+    return;
+  }
+  if(e.target.closest('[data-re]'))startQuiz();
+});
+startQuiz();
+})();
+</script>
+</body>
+</html>
